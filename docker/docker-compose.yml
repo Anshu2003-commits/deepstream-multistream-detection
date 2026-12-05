@@ -1,0 +1,35 @@
+# Everything runs on one Linux GPU host with host networking, so the
+# pipeline reaches RTSP on localhost:8554 and Kafka on localhost:9092.
+#   docker compose -f docker/docker-compose.yml up -d
+services:
+  deepstream:
+    image: nvcr.io/nvidia/deepstream:7.1-triton-multiarch
+    container_name: ds
+    network_mode: host
+    ipc: host
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+    environment:
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - CUDA_VER=12.6
+    command: sleep infinity
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # RTSP server; scripts/start_rtsp_streams.sh publishes N camera feeds into it.
+  mediamtx:
+    image: bluenviron/mediamtx:1.9.3
+    container_name: mediamtx
+    network_mode: host
+
+  # Single-node Kafka in KRaft mode (no ZooKeeper); listens on localhost:9092.
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: kafka
+    network_mode: host

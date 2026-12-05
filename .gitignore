@@ -1,0 +1,24 @@
+# built on the GPU machine
+DeepStream-Yolo/
+deepstream/*.engine
+deepstream/calib.table
+deepstream/calibration.txt
+deepstream/calib_images/
+deepstream/run_*.txt
+.rtsp_pids
+
+# large model and media files (keep them out of git)
+deepstream/models/*.onnx
+deepstream/models/*.pt
+deepstream/models/*.zip
+media/*.mp4
+results/logs/
+results/demo.mp4
+
+# training outputs
+runs/
+person_only_val/
+export/
+bundle/
+*.zip
+__pycache__/
